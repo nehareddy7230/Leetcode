@@ -60,7 +60,7 @@ class Solution {
                 parent[p1] = p2;
                 cost = cost + c;
                 count++;
-                if(count==points.length)
+                if(count==points.length-1)
                 {
                     return cost;
                 }
