@@ -22,7 +22,7 @@ class Solution {
             int[] arr = pq.poll();
             int u = arr[0];
             int d = arr[1];
-            if(d > dist[u-1]) continue;
+            //if(d > dist[u-1]) continue;
             for(int[] neighbor:adj.get(u))
             {
                 int v = neighbor[0];
