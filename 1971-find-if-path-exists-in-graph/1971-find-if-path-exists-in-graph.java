@@ -19,20 +19,23 @@ class Solution {
             }
         }
         boolean[] visited = new boolean[n];
-        dfs(adj,source,destination,visited,n,source);
-        return flag;
+        return dfs(adj,source,destination,visited,n,source);
     }
-    public void dfs(List<List<Integer>> adj,int src,int dst,boolean[] visited,int n,int cur)
+    public boolean dfs(List<List<Integer>> adj,int src,int dst,boolean[] visited,int n,int cur)
     {
         if(cur==dst) 
         {
-           flag = true;
+           return true;
         }
         visited[cur] = true;
         for(int i : adj.get(cur))
         {
             if(!visited[i])
-            dfs(adj,src,dst,visited,n,i);
+            {
+            if(dfs(adj,src,dst,visited,n,i))
+            return true;
+            }
         }
+        return false;
     }
 }
