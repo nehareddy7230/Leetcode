@@ -24,8 +24,6 @@ class Solution {
         }
         if(grid[r][c]==0) return 0;
         grid[r][c] = 0;
-        int val = 1;
-        val = val + dfs(grid,r,c-1) + dfs(grid,r,c+1) + dfs(grid,r-1,c) + dfs(grid,r+1,c);
-        return val;
+        return 1 + dfs(grid,r,c-1) + dfs(grid,r,c+1) + dfs(grid,r-1,c) + dfs(grid,r+1,c);
     }
 }
